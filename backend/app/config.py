@@ -46,8 +46,11 @@ class Settings(BaseModel):
     DB_POOL_TIMEOUT: int = int(os.getenv("DB_POOL_TIMEOUT", "30"))
     DB_POOL_PRE_PING: bool = os.getenv("DB_POOL_PRE_PING", "true").lower() in ("true", "1")
 
-    # Registration Policy
-    ENABLE_PUBLIC_REGISTRATION: bool = os.getenv("ENABLE_PUBLIC_REGISTRATION", "true").lower() in ("true", "1")
+    # Registration Policy (Strictly disabled in production by default)
+    ENABLE_PUBLIC_REGISTRATION: bool = os.getenv(
+        "ENABLE_PUBLIC_REGISTRATION",
+        "false" if os.getenv("ENVIRONMENT") == "production" else "true"
+    ).lower() in ("true", "1")
 
     # Private Evidence Storage Configuration
     STORAGE_BACKEND: str = os.getenv("STORAGE_BACKEND", "local")  # "local" | "s3"

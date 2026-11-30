@@ -1,7 +1,7 @@
 import os
 import time
 from datetime import datetime, timezone
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
@@ -9,7 +9,7 @@ from sqlalchemy import inspect, text
 from app.config import settings
 from app.database import engine, Base, SessionLocal
 from app.models import User, Case, CaseMaster, ComplainantDetails, Accused, ActSectionAssociation, GraphNode, GraphEdge, EvidenceFile
-from app.auth.security import get_password_hash
+from app.auth.security import get_password_hash, require_role
 from app.services.fir_service import FIRService
 from app.services.graph_service import knowledge_graph
 from app.services.ingestion_service import IngestionService
@@ -73,36 +73,59 @@ def startup_event():
         # 1. Load persistent knowledge graph from database
         load_stats = knowledge_graph.load_from_db(db)
 
-        # 2. Seed Demonstration Users
-        if db.query(User).count() == 0:
-            demo_users = [
-                User(
-                    username="investigator",
-                    email="investigator@police.kar.gov.in",
-                    hashed_password=get_password_hash("investigator123"),
-                    full_name="Sub-Inspector Ramesh K.",
-                    badge_number="KAR-POL-8821",
-                    role="Investigator"
-                ),
-                User(
-                    username="supervisor",
-                    email="supervisor@police.kar.gov.in",
-                    hashed_password=get_password_hash("supervisor123"),
-                    full_name="ACP Pradeep Kumar",
-                    badge_number="KAR-POL-3419",
-                    role="Supervisor"
-                ),
-                User(
-                    username="admin",
-                    email="admin@police.kar.gov.in",
-                    hashed_password=get_password_hash("admin123"),
-                    full_name="Director Forensic AI",
-                    badge_number="KAR-POL-0001",
-                    role="Admin"
+        # 2. Demonstration Users Policy
+        # In production, default demo accounts ('admin123', 'investigator123') are strictly DISABLED.
+        is_production = getattr(settings, "ENVIRONMENT", "development").lower() == "production"
+        seed_demo_flag = os.getenv("SEED_DEMO_DATA", "").lower()
+        should_seed_demo = seed_demo_flag == "true" if is_production else (seed_demo_flag != "false")
+
+        if should_seed_demo:
+            if db.query(User).count() == 0:
+                demo_users = [
+                    User(
+                        username="investigator",
+                        email="investigator@police.kar.gov.in",
+                        hashed_password=get_password_hash("investigator123"),
+                        full_name="Sub-Inspector Ramesh K.",
+                        badge_number="KAR-POL-8821",
+                        role="Investigator"
+                    ),
+                    User(
+                        username="supervisor",
+                        email="supervisor@police.kar.gov.in",
+                        hashed_password=get_password_hash("supervisor123"),
+                        full_name="ACP Pradeep Kumar",
+                        badge_number="KAR-POL-3419",
+                        role="Senior Investigator"
+                    ),
+                    User(
+                        username="admin",
+                        email="admin@police.kar.gov.in",
+                        hashed_password=get_password_hash("admin123"),
+                        full_name="Director Forensic AI",
+                        badge_number="KAR-POL-0001",
+                        role="Administrator"
+                    )
+                ]
+                db.add_all(demo_users)
+                db.commit()
+        elif is_production and db.query(User).count() == 0:
+            init_admin_user = os.getenv("INITIAL_ADMIN_USERNAME")
+            init_admin_pass = os.getenv("INITIAL_ADMIN_PASSWORD")
+            if init_admin_user and init_admin_pass:
+                admin_obj = User(
+                    username=init_admin_user,
+                    email=os.getenv("INITIAL_ADMIN_EMAIL", f"{init_admin_user}@police.kar.gov.in"),
+                    hashed_password=get_password_hash(init_admin_pass),
+                    full_name="System Administrator",
+                    badge_number="SYS-ADMIN-01",
+                    role="Administrator"
                 )
-            ]
-            db.add_all(demo_users)
-            db.commit()
+                db.add(admin_obj)
+                db.commit()
+                print(f"[SECURITY] Provisioned initial production administrator '{init_admin_user}'.")
+            else:
+                print("[SECURITY NOTICE] Production environment detected: Default demo accounts disabled. Provision authorized accounts via scripts/create_admin.py or INITIAL_ADMIN_* environment variables.")
 
         # 3. Seed Master Case
         if db.query(Case).count() == 0:
@@ -337,55 +360,42 @@ def health_check():
     # 1. Evidence Database Health Check
     db_status = "CONNECTED"
     db_healthy = True
-    db_details = "Relational Evidence Store"
-    db_latency_ms = 0.0
+    db_details = "Secure Evidence Store Operational"
     try:
-        t0 = time.perf_counter()
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-        db_latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-        db_details = f"SQL Store ({db_latency_ms}ms ping)"
-    except Exception as e:
+    except Exception:
         db_status = "DISCONNECTED"
         db_healthy = False
-        db_details = f"Store Unreachable: {str(e)[:35]}"
+        db_details = "Evidence Store Unavailable"
 
     # 2. Intelligence Core Health Check
     intel_status = "ONLINE"
     intel_healthy = True
-    intel_details = "Analysis & Neural Linkage"
-    intel_latency_ms = 0.0
+    intel_details = "Graph Analytics Engine Operational"
     try:
-        t0 = time.perf_counter()
-        node_count = knowledge_graph.graph.number_of_nodes() if hasattr(knowledge_graph, 'graph') else 0
-        edge_count = knowledge_graph.graph.number_of_edges() if hasattr(knowledge_graph, 'graph') else 0
-        intel_latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-        intel_details = f"Graph Analytics ({node_count} nodes, {edge_count} edges)"
-    except Exception as e:
+        _ = knowledge_graph.graph.number_of_nodes() if hasattr(knowledge_graph, 'graph') else 0
+    except Exception:
         intel_status = "OFFLINE"
         intel_healthy = False
-        intel_details = f"Engine Error: {str(e)[:35]}"
+        intel_details = "Graph Analytics Engine Offline"
 
     # 3. Security Monitor Health Check
     sec_status = "ACTIVE"
     sec_healthy = True
-    sec_details = "Sec 65B Audit & RBAC"
-    sec_latency_ms = 0.0
+    sec_details = "Sec 65B Audit & RBAC Active"
     try:
-        t0 = time.perf_counter()
         if not settings.SECRET_KEY or len(settings.SECRET_KEY) < 16:
             sec_status = "DEGRADED"
             sec_healthy = False
-            sec_details = "Weak JWT Secret"
+            sec_details = "Security Configuration Alert"
         else:
             with engine.connect() as conn:
-                count_res = conn.execute(text("SELECT count(*) FROM audit_logs")).scalar()
-            sec_latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-            sec_details = f"Sec 65B Audit Trail ({count_res} logs)"
-    except Exception as e:
+                _ = conn.execute(text("SELECT 1 FROM audit_logs LIMIT 1"))
+    except Exception:
         sec_status = "DEGRADED"
         sec_healthy = False
-        sec_details = f"Audit Unavailable: {str(e)[:35]}"
+        sec_details = "Audit Subsystem Alert"
 
     overall_healthy = db_healthy and intel_healthy and sec_healthy
     overall_status = "HEALTHY" if overall_healthy else ("DEGRADED" if (db_healthy or intel_healthy) else "UNHEALTHY")
@@ -400,24 +410,44 @@ def health_check():
                 "name": "Intelligence Core",
                 "status": intel_status,
                 "healthy": intel_healthy,
-                "details": intel_details,
-                "latency_ms": intel_latency_ms
+                "details": intel_details
             },
             "evidence_database": {
                 "name": "Evidence Database",
                 "status": db_status,
                 "healthy": db_healthy,
-                "details": db_details,
-                "latency_ms": db_latency_ms
+                "details": db_details
             },
             "security_monitor": {
                 "name": "Security Monitor",
                 "status": sec_status,
                 "healthy": sec_healthy,
-                "details": sec_details,
-                "latency_ms": sec_latency_ms
+                "details": sec_details
             }
         }
+    }
+
+@app.get("/api/system/diagnostics")
+def system_diagnostics(
+    current_user: User = Depends(require_role(["Admin", "Administrator", "Senior Investigator"]))
+):
+    """Authenticated endpoint for authorized Investigators to view granular operational metrics."""
+    node_count = knowledge_graph.graph.number_of_nodes() if hasattr(knowledge_graph, 'graph') else 0
+    edge_count = knowledge_graph.graph.number_of_edges() if hasattr(knowledge_graph, 'graph') else 0
+    with engine.connect() as conn:
+        audit_count = conn.execute(text("SELECT count(*) FROM audit_logs")).scalar()
+        case_count = conn.execute(text("SELECT count(*) FROM cases")).scalar()
+        evidence_count = conn.execute(text("SELECT count(*) FROM evidence_files")).scalar()
+
+    return {
+        "nodes": node_count,
+        "edges": edge_count,
+        "audit_logs": audit_count,
+        "cases": case_count,
+        "evidence_files": evidence_count,
+        "database_backend": "PostgreSQL" if "postgres" in settings.DATABASE_URL else "SQLite",
+        "storage_backend": settings.STORAGE_BACKEND,
+        "environment": settings.ENVIRONMENT
     }
 
 @app.get("/")

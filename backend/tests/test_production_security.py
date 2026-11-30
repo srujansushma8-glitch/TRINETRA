@@ -219,3 +219,33 @@ def test_prompt_injection_sanitization():
     # Verify entity extraction still extracts real phone
     extracted = NLPService.extract_entities(malicious_text)
     assert any(p["value"] == "9886012345" for p in extracted["phones"])
+
+
+def test_public_health_does_not_leak_internal_counts(client):
+    """Ensure public health endpoint returns operational statuses without leaking internal schema metrics."""
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    data = r.json()
+    assert data["status"] == "HEALTHY"
+    # Verify no raw node/edge counts or internal log counts are exposed
+    body_str = r.text.lower()
+    assert "nodes," not in body_str
+    assert "edges)" not in body_str
+    assert "audit trail (" not in body_str
+    assert "logs)" not in body_str
+
+
+def test_system_diagnostics_requires_admin(client, admin_headers):
+    """Ensure granular system metrics endpoint requires elevated credentials."""
+    # Unauthenticated request must fail
+    r_unauth = client.get("/api/system/diagnostics")
+    assert r_unauth.status_code == 401
+
+    # Authenticated Administrator request succeeds
+    r_auth = client.get("/api/system/diagnostics", headers=admin_headers)
+    assert r_auth.status_code == 200
+    diag = r_auth.json()
+    assert "nodes" in diag
+    assert "edges" in diag
+    assert "audit_logs" in diag
+    assert "cases" in diag
