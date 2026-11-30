@@ -1,0 +1,54 @@
+services:
+  # TRINETRA FastAPI Backend Engine
+  - type: web
+    name: trinetra-api
+    env: python
+    region: singapore
+    plan: standard
+    buildCommand: "pip install --upgrade pip && pip install -r backend/requirements.txt"
+    startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PROJECT_NAME
+        value: "TRINETRA — AI-Powered Forensic Intelligence Platform"
+      - key: API_V1_STR
+        value: /api
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: ENABLE_PUBLIC_REGISTRATION
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trinetra-postgres
+          property: connectionString
+      - key: DB_POOL_SIZE
+        value: "10"
+      - key: DB_MAX_OVERFLOW
+        value: "20"
+      - key: DB_POOL_PRE_PING
+        value: "true"
+      - key: STORAGE_BACKEND
+        value: local
+      - key: UPLOAD_DIR
+        value: /var/data/uploads_secure
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+    disk:
+      name: trinetra-evidence-disk
+      mountPath: /var/data/uploads_secure
+      sizeGB: 10
+
+databases:
+  # TRINETRA Managed PostgreSQL Relational Store
+  - name: trinetra-postgres
+    region: singapore
+    plan: standard
+    databaseName: trinetra
+    user: trinetra_officer

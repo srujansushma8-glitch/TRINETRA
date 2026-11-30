@@ -1,27 +1,70 @@
-# Byte-compiled / optimized / DLL files
+# Environment and Secrets (CRITICAL: Never commit)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+!.env.example
+
+# Database Files and Backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sql.gz
+*.dump
+
+# Forensic Evidence Storage and User Uploads
+backend/uploads/
+backend/uploads_secure/
+uploads/
+*.pdf
+*.csv
+!backend/app/data/**/*.csv
+!data/**/*.csv
+
+# Python Byte-compiled and Cache Files
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# Unit test / coverage reports
+# Test and Coverage Artifacts
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 *.log
 
-# Environments
+# Virtual Environments
 venv/
 env/
 .venv/
+ENV/
 
-# OS / Editor files
-.DS_Store
-Thumbs.db
+# IDE and OS System Files
 .vscode/
 .idea/
-
-# Runtime test upload artifacts
-backend/backend/
-backend/uploads/case_*/
-
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

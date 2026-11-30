@@ -1,10 +1,10 @@
 import os
 import time
 from datetime import datetime, timezone
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import inspect, text
 from app.config import settings
 from app.database import engine, Base, SessionLocal
@@ -287,6 +287,27 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],
 )
+
+# Production Security Headers & Payload Size Limits Middleware
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    # Enforce request payload size limits
+    content_length = request.headers.get("content-length")
+    if content_length and int(content_length) > (settings.MAX_UPLOAD_SIZE + 2 * 1024 * 1024):
+        return JSONResponse(
+            status_code=413,
+            content={"detail": "Payload Too Large: Maximum allowed upload/request size exceeded."}
+        )
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=()"
+    if getattr(settings, "ENVIRONMENT", "development") == "production":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
+    return response
 
 # Register API Sub-Routers
 app.include_router(auth_routes.router, prefix=settings.API_V1_STR)

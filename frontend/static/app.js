@@ -34,7 +34,7 @@ const state = {
   isPathTracing: false
 };
 
-const API_BASE = '/api';
+const API_BASE = (window.__TRINETRA_API_URL__ || localStorage.getItem('TRINETRA_API_URL') || '').replace(/\/$/, '') + '/api';
 
 // Helper for Toast Notifications
 function showToast(message, type = 'info') {
@@ -162,8 +162,9 @@ function setPage(pageKey) {
   render();
 }
 
-// User logout
-function logout() {
+// User logout with server-side token invalidation
+async function logout() {
+  const currentToken = state.token;
   state.token = null;
   state.user = null;
   localStorage.removeItem('trinetra_token');
@@ -171,6 +172,17 @@ function logout() {
   state.view = 'landing';
   render();
   showToast('Logged out of TRINETRA platform.', 'info');
+
+  if (currentToken) {
+    try {
+      await fetch(API_BASE + '/auth/logout', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + currentToken }
+      });
+    } catch (e) {
+      // Ignore background network error on signout
+    }
+  }
 }
 
 /* =========================================================================
@@ -667,7 +679,7 @@ let systemStatusInterval = null;
 async function fetchSystemStatus() {
   const t0 = performance.now();
   try {
-    const res = await fetch('/api/health');
+    const res = await fetch(`${API_BASE}/health`);
     const elapsed = Math.round(performance.now() - t0);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.database import get_db
 from app.models import Case, User
-from app.auth.security import get_current_user
+from app.auth.security import get_current_user, normalize_role
 from app.services.report_service import ReportService
 from app.services.audit_service import AuditService
 
@@ -21,7 +21,8 @@ def generate_pdf_report(
     case = db.query(Case).filter(Case.id == case_id).first()
     if not case:
         raise HTTPException(status_code=404, detail="Case not found")
-    if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
+    if not is_privileged and case.assigned_officer_id != current_user.id:
         raise HTTPException(status_code=403, detail="You are not assigned to this case.")
 
     report_filename = f"TRINETRA_Case_{case.case_number}_Report.pdf"
@@ -46,8 +47,14 @@ def generate_pdf_report(
         details="Exported official case intelligence report in PDF format."
     )
     
+    headers = {
+        "Content-Disposition": f'attachment; filename="{report_filename}"',
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "private, no-cache, no-store, must-revalidate",
+    }
     return FileResponse(
         output_path,
         media_type="application/pdf",
-        filename=report_filename
+        filename=report_filename,
+        headers=headers
     )

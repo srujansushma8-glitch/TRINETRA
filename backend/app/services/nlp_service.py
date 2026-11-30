@@ -35,8 +35,30 @@ class NLPService:
     HINDI_PERSON_TITLES = ["श्री", "श्रीमती", "मोहम्मद", "अब्दुल", "कुमार", "सिंह", "यादव", "पाटिल"]
     HINDI_ACCUSED_MARKERS = ["आरोपी", "अभियुक्त", "संदिग्ध"]
 
+    INJECTION_PATTERNS = [
+        re.compile(r'(?i)\b(?:ignore\s+all\s+(?:previous|above|prior)\s+instructions)\b'),
+        re.compile(r'(?i)\b(?:system\s*:\s*you\s+are)\b'),
+        re.compile(r'(?i)\b(?:disregard\s+prior\s+(?:rules|commands))\b'),
+        re.compile(r'(?i)\b(?:elevate\s+privilege|grant\s+admin)\b'),
+    ]
+
+    @classmethod
+    def sanitize_untrusted_text(cls, raw_text: str) -> str:
+        """Neutralize prompt injection vectors and control characters from untrusted documents."""
+        if not raw_text:
+            return ""
+        # Strip null bytes and non-printable control characters
+        text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', raw_text)
+        # Neutralize prompt injection override sequences
+        for pattern in cls.INJECTION_PATTERNS:
+            text = pattern.sub('[SANITIZED_INSTRUCTION]', text)
+        # Strip raw script tags
+        text = re.sub(r'(?i)<\s*script[^>]*>.*?<\s*/\s*script\s*>', '[SANITIZED_SCRIPT]', text)
+        return text[:200000]
+
     @classmethod
     def extract_entities(cls, text: str, source_record: str = "TEXT") -> Dict[str, List[Dict[str, Any]]]:
+        text = cls.sanitize_untrusted_text(text)
         if not text:
             return {
                 "persons": [], "phones": [], "bank_accounts": [],

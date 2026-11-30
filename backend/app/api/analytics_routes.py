@@ -8,7 +8,7 @@ from app.models import (
     BankTransaction, CaseMaster, AuditLog, GraphNode, GraphEdge
 )
 from app.schemas import InvestigativeLeadResponse, LeadReviewUpdateRequest
-from app.auth.security import get_current_user, require_role
+from app.auth.security import get_current_user, require_role, require_mutation_allowed, normalize_role
 from app.services.analytics_service import AnalyticsService
 from app.services.lead_service import LeadService
 from app.services.graph_service import knowledge_graph
@@ -30,32 +30,39 @@ def get_overview_stats(
     - suspicious_patterns count
     - total_bank_transactions, total_cdr_records
     """
-    total_cases = db.query(Case).count()
-    active_cases = db.query(Case).filter(Case.status != "Closed").count()
-    closed_cases = db.query(Case).filter(Case.status == "Closed").count()
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
 
-    total_evidence = db.query(EvidenceFile).count()
-    processed_evidence = db.query(EvidenceFile).filter(EvidenceFile.status == "PROCESSED").count()
-    awaiting_evidence = db.query(EvidenceFile).filter(EvidenceFile.status.in_(["UPLOADED", "PROCESSING", "AWAITING_REVIEW"])).count()
-
-    total_leads = db.query(InvestigativeLead).count()
-    pending_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "PENDING").count()
-    verified_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "APPROVED").count()
-    rejected_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "REJECTED").count()
-    under_review_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "UNDER_REVIEW").count()
-
-    network_entities = knowledge_graph.graph.number_of_nodes()
-    verified_relationships = knowledge_graph.graph.number_of_edges()
-
-    try:
-        anomalies = AnalyticsService.detect_anomalies()
-        suspicious_patterns = len(anomalies)
-    except Exception:
-        suspicious_patterns = 0
-
-    total_transactions = db.query(BankTransaction).count()
-    total_cdr = db.query(CDRRecord).count()
-    total_firs = db.query(CaseMaster).count()
+    if is_privileged:
+        total_cases = db.query(Case).count()
+        active_cases = db.query(Case).filter(Case.status != "Closed").count()
+        closed_cases = db.query(Case).filter(Case.status == "Closed").count()
+        total_evidence = db.query(EvidenceFile).count()
+        processed_evidence = db.query(EvidenceFile).filter(EvidenceFile.status == "PROCESSED").count()
+        awaiting_evidence = db.query(EvidenceFile).filter(EvidenceFile.status.in_(["UPLOADED", "PROCESSING", "AWAITING_REVIEW"])).count()
+        total_leads = db.query(InvestigativeLead).count()
+        pending_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "PENDING").count()
+        verified_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "APPROVED").count()
+        rejected_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "REJECTED").count()
+        under_review_leads = db.query(InvestigativeLead).filter(InvestigativeLead.review_status == "UNDER_REVIEW").count()
+        total_transactions = db.query(BankTransaction).count()
+        total_cdr = db.query(CDRRecord).count()
+        total_firs = db.query(CaseMaster).count()
+    else:
+        assigned_case_ids = [c.id for c in db.query(Case.id).filter(Case.assigned_officer_id == current_user.id).all()]
+        total_cases = len(assigned_case_ids)
+        active_cases = db.query(Case).filter(Case.id.in_(assigned_case_ids), Case.status != "Closed").count()
+        closed_cases = db.query(Case).filter(Case.id.in_(assigned_case_ids), Case.status == "Closed").count()
+        total_evidence = db.query(EvidenceFile).filter(EvidenceFile.case_id.in_(assigned_case_ids)).count()
+        processed_evidence = db.query(EvidenceFile).filter(EvidenceFile.case_id.in_(assigned_case_ids), EvidenceFile.status == "PROCESSED").count()
+        awaiting_evidence = db.query(EvidenceFile).filter(EvidenceFile.case_id.in_(assigned_case_ids), EvidenceFile.status.in_(["UPLOADED", "PROCESSING", "AWAITING_REVIEW"])).count()
+        total_leads = db.query(InvestigativeLead).filter(InvestigativeLead.case_id.in_(assigned_case_ids)).count()
+        pending_leads = db.query(InvestigativeLead).filter(InvestigativeLead.case_id.in_(assigned_case_ids), InvestigativeLead.review_status == "PENDING").count()
+        verified_leads = db.query(InvestigativeLead).filter(InvestigativeLead.case_id.in_(assigned_case_ids), InvestigativeLead.review_status == "APPROVED").count()
+        rejected_leads = db.query(InvestigativeLead).filter(InvestigativeLead.case_id.in_(assigned_case_ids), InvestigativeLead.review_status == "REJECTED").count()
+        under_review_leads = db.query(InvestigativeLead).filter(InvestigativeLead.case_id.in_(assigned_case_ids), InvestigativeLead.review_status == "UNDER_REVIEW").count()
+        total_transactions = db.query(BankTransaction).filter(BankTransaction.case_id.in_(assigned_case_ids)).count()
+        total_cdr = db.query(CDRRecord).filter(CDRRecord.case_id.in_(assigned_case_ids)).count()
+        total_firs = db.query(CaseMaster).filter(CaseMaster.case_id.in_(assigned_case_ids)).count()
 
     recent_logs = db.query(AuditLog).order_by(AuditLog.id.desc()).limit(10).all()
     activity = [
@@ -229,13 +236,14 @@ def get_investigative_leads(
 def generate_leads_for_case(
     case_id: int,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_mutation_allowed)
 ):
     """Trigger real lead discovery across evidence and knowledge graph for a case."""
     case = db.query(Case).filter(Case.id == case_id).first()
     if not case:
         raise HTTPException(status_code=404, detail="Case not found.")
-    if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+    is_elevated = normalize_role(current_user.role) in ("Administrator", "Senior Investigator")
+    if not is_elevated and case.assigned_officer_id != current_user.id:
         raise HTTPException(status_code=403, detail="You are not authorized to analyze this case.")
 
     leads = LeadService.generate_leads_for_case(case_id, db)
@@ -255,15 +263,16 @@ def review_investigative_lead(
     lead_id: str,
     req: LeadReviewUpdateRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_mutation_allowed)
 ):
-    """Human-in-the-loop review of an investigative lead (Supervisor or assigned Investigator)."""
+    """Human-in-the-loop review of an investigative lead (Supervisor, Senior Investigator, or assigned Investigator)."""
     lead = db.query(InvestigativeLead).filter(InvestigativeLead.id == lead_id).first()
     if not lead:
         raise HTTPException(status_code=404, detail="Lead not found.")
 
     case = db.query(Case).filter(Case.id == lead.case_id).first()
-    if current_user.role not in ["Supervisor", "Admin"] and (not case or case.assigned_officer_id != current_user.id):
+    is_elevated = normalize_role(current_user.role) in ("Administrator", "Senior Investigator")
+    if not is_elevated and (not case or case.assigned_officer_id != current_user.id):
         raise HTTPException(status_code=403, detail="You are not authorized to review leads for this case.")
 
     valid_statuses = {"PENDING", "APPROVED", "REJECTED", "UNDER_REVIEW"}

@@ -10,7 +10,7 @@ from app.schemas import (
     CaseCreate, CaseUpdate, CaseResponse, FIRCreate,
     CaseNoteCreate, CaseNoteResponse
 )
-from app.auth.security import get_current_user, require_role
+from app.auth.security import get_current_user, require_role, require_mutation_allowed, normalize_role
 from app.services.fir_service import FIRService
 from app.services.audit_service import AuditService
 
@@ -19,14 +19,15 @@ router = APIRouter(prefix="/cases", tags=["Case & FIR Management"])
 @router.get("", response_model=List[CaseResponse])
 def get_all_cases(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     """Return cases accessible to the authenticated user.
-    Supervisors and Admins can see all cases. Investigators only see cases assigned to them.
+    Supervisors, Admins, and Auditors can view all cases. Investigators only see cases assigned to them.
     """
-    if current_user.role in ["Supervisor", "Admin"]:
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
+    if is_privileged:
         return db.query(Case).all()
     return db.query(Case).filter(Case.assigned_officer_id == current_user.id).all()
 
 @router.post("", response_model=CaseResponse)
-def create_case(case_in: CaseCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+def create_case(case_in: CaseCreate, db: Session = Depends(get_db), current_user: User = Depends(require_mutation_allowed)):
     existing = db.query(Case).filter(Case.case_number == case_in.case_number).first()
     if existing:
         raise HTTPException(status_code=400, detail="Case number already exists")
@@ -200,7 +201,8 @@ def get_case_by_id(case_id: int, db: Session = Depends(get_db), current_user: Us
     case = db.query(Case).filter(Case.id == case_id).first()
     if not case:
         raise HTTPException(status_code=404, detail="Case not found")
-    if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
+    if not is_privileged and case.assigned_officer_id != current_user.id:
         raise HTTPException(status_code=403, detail="You are not assigned to this case.")
     return case
 
@@ -209,13 +211,15 @@ def update_case(
     case_id: int,
     case_update: CaseUpdate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_mutation_allowed)
 ):
     """Update case details, status, priority, or reassign investigator."""
     case = db.query(Case).filter(Case.id == case_id).first()
     if not case:
         raise HTTPException(status_code=404, detail="Case not found")
-    if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+    
+    is_elevated = normalize_role(current_user.role) in ("Administrator", "Senior Investigator")
+    if not is_elevated and case.assigned_officer_id != current_user.id:
         raise HTTPException(status_code=403, detail="You are not authorized to edit this case.")
 
     if case_update.case_title is not None:
@@ -227,8 +231,8 @@ def update_case(
     if case_update.priority is not None:
         case.priority = case_update.priority
     if case_update.assigned_officer_id is not None:
-        # Only Supervisor or Admin can reassign cases
-        if current_user.role not in ["Supervisor", "Admin"]:
+        # Only Senior Investigator or Administrator can reassign cases
+        if not is_elevated:
             raise HTTPException(status_code=403, detail="Only supervisors or administrators can reassign case officers.")
         case.assigned_officer_id = case_update.assigned_officer_id
 

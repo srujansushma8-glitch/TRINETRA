@@ -13,7 +13,8 @@ from app.config import settings
 from app.database import get_db
 from app.models import EvidenceFile, User, Case, CDRRecord, BankTransaction
 from app.schemas import EvidenceFileResponse, CDRRecordResponse, BankTransactionResponse
-from app.auth.security import get_current_user
+from app.auth.security import get_current_user, require_mutation_allowed, normalize_role
+from app.services.storage_service import StorageService
 from app.services.ingestion_service import IngestionService
 from app.services.nlp_service import NLPService
 from app.services.graph_service import knowledge_graph
@@ -36,40 +37,27 @@ def sanitize_filename(filename: str) -> str:
 @router.post("/upload")
 async def upload_evidence(
     case_id: int = Form(...),
-    file_type: str = Form(...),  # FIR_PDF, CDR_CSV, BANK_CSV, SCAN_OCR
+    file_type: str = Form(...),  # FIR_PDF, CDR_CSV, BANK_CSV, SCAN_OCR, SURVEILLANCE_CSV
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_mutation_allowed)
 ):
-    allowed_types = {
-        "FIR_PDF": ".pdf",
-        "SCAN_OCR": ".pdf",
-        "CDR_CSV": ".csv",
-        "BANK_CSV": ".csv",
-        "SURVEILLANCE_CSV": ".csv",
-    }
-    if file_type not in allowed_types:
-        raise HTTPException(status_code=400, detail="Unsupported evidence type.")
-
-    original_name = sanitize_filename(file.filename or "evidence")
-    extension = Path(original_name).suffix.lower()
-    if extension != allowed_types[file_type]:
-        raise HTTPException(status_code=400, detail=f"{file_type} requires a {allowed_types[file_type]} file.")
-
     case = db.query(Case).filter(Case.id == case_id).first()
     if case is None:
         raise HTTPException(status_code=404, detail="Case not found.")
-    if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+    
+    is_elevated = normalize_role(current_user.role) in ("Administrator", "Senior Investigator")
+    if not is_elevated and case.assigned_officer_id != current_user.id:
         raise HTTPException(status_code=403, detail="You are not assigned to this case.")
 
-    # Read with a hard size limit before writing anything to disk.
+    # Read with a hard size limit before saving anything
     content = await file.read(settings.MAX_UPLOAD_SIZE + 1)
     if not content:
         raise HTTPException(status_code=400, detail="The uploaded file is empty.")
     if len(content) > settings.MAX_UPLOAD_SIZE:
         raise HTTPException(status_code=413, detail="File exceeds the 10 MB upload limit.")
-    if file_type in {"FIR_PDF", "SCAN_OCR"} and not content.startswith(b"%PDF-"):
-        raise HTTPException(status_code=400, detail="The uploaded file is not a valid PDF.")
+
+    # Validate CSV schema columns if tabular
     if file_type in {"CDR_CSV", "BANK_CSV", "SURVEILLANCE_CSV"}:
         try:
             decoded_csv = content.decode("utf-8-sig")
@@ -87,13 +75,14 @@ async def upload_evidence(
         if missing:
             raise HTTPException(status_code=422, detail=f"CSV is missing required columns: {', '.join(missing)}")
 
-    case_upload_dir = Path(settings.UPLOAD_DIR) / f"case_{case_id}"
-    case_upload_dir.mkdir(parents=True, exist_ok=True)
-    stored_name = f"{uuid.uuid4().hex}{extension}"
-    save_path = case_upload_dir / stored_name
-    save_path.write_bytes(content)
-    file_size = len(content)
-    file_checksum = hashlib.sha256(content).hexdigest()
+    # Store file in private evidence vault with randomized UUID key
+    save_path_str, file_checksum, file_size, original_name = StorageService.save_evidence(
+        content=content,
+        file_type=file_type,
+        filename=file.filename or "evidence",
+        case_id=case_id
+    )
+    save_path = Path(save_path_str)
     entities_count = 0
     extracted_summary = {}
 
@@ -322,16 +311,17 @@ def get_all_evidence_files(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """List accessible evidence files across cases."""
+    """List accessible evidence files across cases with case-level isolation."""
     query = db.query(EvidenceFile)
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
     if case_id is not None:
         case = db.query(Case).filter(Case.id == case_id).first()
         if not case:
             raise HTTPException(status_code=404, detail="Case not found.")
-        if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+        if not is_privileged and case.assigned_officer_id != current_user.id:
             raise HTTPException(status_code=403, detail="You are not assigned to this case.")
         query = query.filter(EvidenceFile.case_id == case_id)
-    elif current_user.role not in ["Supervisor", "Admin"]:
+    elif not is_privileged:
         assigned_case_ids = [c.id for c in db.query(Case.id).filter(Case.assigned_officer_id == current_user.id).all()]
         query = query.filter(EvidenceFile.case_id.in_(assigned_case_ids))
 
@@ -342,7 +332,8 @@ def get_case_evidence_files(case_id: int, db: Session = Depends(get_db), current
     case = db.query(Case).filter(Case.id == case_id).first()
     if case is None:
         raise HTTPException(status_code=404, detail="Case not found.")
-    if current_user.role not in ["Supervisor", "Admin"] and case.assigned_officer_id != current_user.id:
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
+    if not is_privileged and case.assigned_officer_id != current_user.id:
         raise HTTPException(status_code=403, detail="You are not assigned to this case.")
     return db.query(EvidenceFile).filter(EvidenceFile.case_id == case_id).order_by(EvidenceFile.uploaded_at.desc()).all()
 
@@ -352,18 +343,15 @@ def download_evidence_file(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """Securely download authorized evidence file."""
+    """Securely download authorized evidence file with SHA-256 verification and anti-sniffing headers."""
     ev = db.query(EvidenceFile).filter(EvidenceFile.id == file_id).first()
     if not ev:
         raise HTTPException(status_code=404, detail="Evidence record not found.")
 
     case = db.query(Case).filter(Case.id == ev.case_id).first()
-    if current_user.role not in ["Supervisor", "Admin"] and (not case or case.assigned_officer_id != current_user.id):
+    is_privileged = normalize_role(current_user.role) in ("Administrator", "Senior Investigator", "Read-only Auditor")
+    if not is_privileged and (not case or case.assigned_officer_id != current_user.id):
         raise HTTPException(status_code=403, detail="You are not authorized to download evidence for this case.")
-
-    file_path = Path(ev.file_path)
-    if not file_path.exists():
-        raise HTTPException(status_code=404, detail="Physical evidence file not found on server storage.")
 
     AuditService.log_action(
         db=db,
@@ -375,11 +363,10 @@ def download_evidence_file(
         details=f"Downloaded file '{ev.file_name}'. SHA-256: {ev.file_hash}"
     )
 
-    media_type = "application/pdf" if ev.file_type in {"FIR_PDF", "SCAN_OCR"} else "text/csv"
-    return FileResponse(
-        str(file_path),
-        media_type=media_type,
-        filename=ev.file_name
+    return StorageService.get_secure_download_response(
+        file_path_str=ev.file_path,
+        original_filename=ev.file_name,
+        file_type=ev.file_type
     )
 
 @router.get("/verify/{file_id}")
