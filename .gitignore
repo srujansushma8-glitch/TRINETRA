@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Unit test / coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Environments
+venv/
+env/
+.venv/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime test upload artifacts
+backend/backend/
+backend/uploads/case_*/
+

@@ -1,0 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* =========================================================================
+     TRINETRA Arctic Ice Design System (Exact Palette Specification)
+     ========================================================================= */
+  --arctic-navy: #0B2A3D;      /* Deep Arctic Navy - Primary Background */
+  --ocean-blue: #104E6F;       /* Ocean Blue - Secondary Background / Card Base */
+  --glacier-blue: #1E7EA0;     /* Glacier Blue - Structural Accents & Borders */
+  --ice-cyan: #4DB6D6;         /* Ice Cyan - Primary Interactive Accent & Glow */
+  --frost-blue: #A9E4F7;       /* Frost Blue - Subtext, Metadata & Badges */
+  --snow-white: #E6F8FF;       /* Snow White - Crisp High-Contrast Typography */
+
+  /* Semantic UI Tokens - Deep Command Centre Theme */
+  --bg-primary: #0B2A3D;
+  --bg-surface: #0a2333;
+  --bg-card: rgba(14, 45, 66, 0.65);
+  --bg-card-hover: rgba(18, 58, 85, 0.85);
+  --bg-glass: rgba(11, 42, 61, 0.90);
+  --border-subtle: rgba(30, 126, 160, 0.35);
+  --border-strong: rgba(77, 182, 214, 0.50);
+  --border-focus: #4DB6D6;
+  --text-main: #E6F8FF;
+  --text-muted: #A9E4F7;
+  --accent-cyan: #4DB6D6;
+  --accent-blue: #1E7EA0;
+  --accent-frost: #A9E4F7;
+  --accent-amber: #f59e0b;
+  --accent-crimson: #f87171;
+  --accent-emerald: #34d399;
+
+  /* Shadows & Glows */
+  --glow-cyan-sm: 0 0 10px rgba(77, 182, 214, 0.25);
+  --glow-cyan-md: 0 0 20px rgba(77, 182, 214, 0.35);
+  --glow-cyan-lg: 0 0 35px rgba(77, 182, 214, 0.50);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--arctic-navy);
+  color: var(--snow-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, .mono-font {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--arctic-navy);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glacier-blue);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ice-cyan);
+}
+
+/* =========================================================================
+   CYBER FORENSIC EYE ANIMATIONS & HERO EFFECTS
+   ========================================================================= */
+
+/* Hero Eye Frame Container */
+.hero-eye-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(11, 42, 61, 0.9), 0 0 40px rgba(77, 182, 214, 0.25);
+  border: 1px solid rgba(77, 182, 214, 0.35);
+  background: radial-gradient(circle at center, #104E6F 0%, #0B2A3D 85%);
+}
+
+/* Eye Image with Cinematic Reveal & Parallax Float */
+.hero-eye-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  animation: eyeReveal 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards, eyeIdleParallax 14s ease-in-out infinite alternate 2.2s;
+  filter: contrast(1.1) brightness(1.05);
+}
+
+@keyframes eyeReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.15);
+    filter: blur(10px) contrast(1.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.0);
+    filter: blur(0px) contrast(1.1) brightness(1.05);
+  }
+}
+
+@keyframes eyeIdleParallax {
+  0% {
+    transform: scale(1.0) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.03) translate(-4px, 3px);
+  }
+  100% {
+    transform: scale(1.0) translate(4px, -3px);
+  }
+}
+
+/* Animated Biometric Scanning Line Sweep */
+.cyber-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(77, 182, 214, 0.4) 20%, 
+    #4DB6D6 50%, 
+    rgba(169, 228, 247, 0.9) 70%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 16px #4DB6D6, 0 0 28px rgba(77, 182, 214, 0.8);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: cyberScanSweep 4.5s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes cyberScanSweep {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    top: 98%;
+    opacity: 0;
+  }
+}
+
+/* Concentric Rotating Technical HUD Ring */
+.hud-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+}
+
+.hud-ring-inner {
+  top: 45%;
+  left: 54%;
+  width: 150px;
+  height: 150px;
+  border: 1.5px dashed rgba(77, 182, 214, 0.7);
+  box-shadow: 0 0 15px rgba(77, 182, 214, 0.3);
+  animation: rotateClockwise 22s linear infinite;
+}
+
+.hud-ring-outer {
+  top: 45%;
+  left: 54%;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(77, 182, 214, 0.35);
+  border-top-color: #4DB6D6;
+  border-bottom-color: #4DB6D6;
+  animation: rotateCounterClockwise 32s linear infinite;
+}
+
+.hud-radar-pulse {
+  top: 45%;
+  left: 54%;
+  width: 60px;
+  height: 60px;
+  border: 2px solid #4DB6D6;
+  border-radius: 50%;
+  animation: radarExpand 3s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes rotateClockwise {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotateCounterClockwise {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes radarExpand {
+  0% {
+    width: 30px;
+    height: 30px;
+    opacity: 0.9;
+  }
+  70% {
+    width: 210px;
+    height: 210px;
+    opacity: 0;
+  }
+  100% {
+    width: 220px;
+    height: 220px;
+    opacity: 0;
+  }
+}
+
+/* Tracking points over biometric anchors */
+.tracking-crosshair {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 15;
+}
+.tracking-crosshair::before, .tracking-crosshair::after {
+  content: '';
+  position: absolute;
+  background: #4DB6D6;
+}
+.tracking-crosshair::before {
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+}
+.tracking-crosshair::after {
+  top: 0;
+  left: 6px;
+  width: 2px;
+  height: 14px;
+}
+.tracking-crosshair span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: #A9E4F7;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background: rgba(11, 42, 61, 0.7);
+  padding: 1px 4px;
+  border-radius: 2px;
+  border: 1px solid rgba(77, 182, 214, 0.3);
+}
+
+/* =========================================================================
+   GRID AMBIENCE & FORENSIC PATTERNS
+   ========================================================================= */
+
+.cyber-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(30, 126, 160, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 126, 160, 0.08) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.cyber-dots-bg {
+  background-image: radial-gradient(rgba(77, 182, 214, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glass Panels with Arctic Ice Styling */
+.arctic-panel {
+  background: rgba(10, 35, 51, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(30, 126, 160, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(7, 26, 38, 0.7);
+  transition: all 0.25s ease;
+}
+
+.arctic-panel:hover {
+  border-color: rgba(77, 182, 214, 0.45);
+  box-shadow: 0 10px 28px rgba(7, 26, 38, 0.85), 0 0 12px rgba(77, 182, 214, 0.12);
+}
+
+.arctic-panel-glow {
+  background: rgba(12, 40, 58, 0.85);
+  border: 1px solid rgba(77, 182, 214, 0.45);
+  box-shadow: 0 0 20px rgba(77, 182, 214, 0.20);
+}
+
+/* Command Centre Stat Cards */
+.stat-card {
+  background: rgba(8, 28, 41, 0.75);
+  border: 1px solid rgba(30, 126, 160, 0.30);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(77, 182, 214, 0.5);
+  transform: translateY(-1px);
+}
+
+.stat-card:hover::before {
+  background: #4DB6D6;
+}
+
+/* Financial Flow Node & Arrow */
+.flow-node {
+  background: rgba(14, 45, 66, 0.7);
+  border: 1px solid rgba(77, 182, 214, 0.35);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.flow-arrow-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4DB6D6;
+}
+
+.flow-line {
+  height: 2px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(30, 126, 160, 0.4), #4DB6D6, rgba(30, 126, 160, 0.4));
+  position: relative;
+}
+
+/* Communication Density Bar */
+.density-bar-bg {
+  background: rgba(14, 45, 66, 0.6);
+  border-radius: 9999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.density-bar-fill {
+  background: linear-gradient(90deg, #1E7EA0, #4DB6D6);
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Masked PII Badge */
+.masked-data {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+  color: #A9E4F7;
+}
+
+.masked-data strong {
+  color: #E6F8FF;
+}
+
+/* Arctic Buttons */
+.btn-arctic-primary {
+  background: linear-gradient(135deg, #1E7EA0 0%, #4DB6D6 100%);
+  color: #0B2A3D;
+  font-weight: 700;
+  border: 1px solid #A9E4F7;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  box-shadow: 0 4px 18px rgba(77, 182, 214, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-arctic-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 24px rgba(77, 182, 214, 0.55);
+  background: linear-gradient(135deg, #2492ba 0%, #68c7e4 100%);
+}
+
+.btn-arctic-secondary {
+  background: rgba(16, 78, 111, 0.4);
+  color: #E6F8FF;
+  font-weight: 600;
+  border: 1px solid rgba(77, 182, 214, 0.35);
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-arctic-secondary:hover {
+  background: rgba(30, 126, 160, 0.5);
+  border-color: #4DB6D6;
+  color: #ffffff;
+}
+
+/* Badges */
+.badge-arctic {
+  background: rgba(77, 182, 214, 0.15);
+  color: #4DB6D6;
+  border: 1px solid rgba(77, 182, 214, 0.35);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.725rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-heinous {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.badge-verified {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.badge-lead {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+/* Toast Container */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 420px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid;
+}
+
+.toast-info {
+  background: #0e374e;
+  color: #E6F8FF;
+  border-color: #4DB6D6;
+}
+
+.toast-success {
+  background: #0b3433;
+  color: #34d399;
+  border-color: #34d399;
+}
+
+.toast-error {
+  background: #391418;
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.toast-warning {
+  background: #38250c;
+  color: #fbbf24;
+  border-color: #f59e0b;
+}
+
+/* Cytoscape Container */
+#cy-container {
+  width: 100%;
+  height: 640px;
+  background: radial-gradient(circle at center, #104E6F 0%, #0B2A3D 100%);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   COMMAND CENTRE REFERENCE LAYOUT & ATMOSPHERIC EFFECTS
+   ========================================================================= */
+
+/* Atmospheric Full-Page Background */
+.atmospheric-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.atmospheric-eye-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 65vw;
+  height: 65vh;
+  background: url('/static/hero-eye.webp') no-repeat top right;
+  background-size: cover;
+  opacity: 0.18;
+  mix-blend-mode: screen;
+  filter: contrast(1.2) brightness(1.1) saturate(1.2);
+  mask-image: radial-gradient(circle at 80% 25%, black 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 80% 25%, black 25%, transparent 75%);
+}
+
+.atmospheric-scan-beam {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60vw;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(77, 182, 214, 0.1) 20%, #4DB6D6 60%, #A9E4F7 85%, transparent 100%);
+  box-shadow: 0 0 14px #4DB6D6, 0 0 25px rgba(77, 182, 214, 0.7);
+  animation: cyberScanSweep 6s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+/* Glassmorphic Cyber Panels */
+.cyber-panel {
+  background: rgba(11, 42, 61, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(77, 182, 214, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(7, 29, 43, 0.5), inset 0 0 0 1px rgba(77, 182, 214, 0.1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-panel:hover {
+  border-color: rgba(77, 182, 214, 0.45);
+  box-shadow: 0 10px 36px 0 rgba(7, 29, 43, 0.65), 0 0 20px rgba(77, 182, 214, 0.15);
+}
+
+.cyber-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px 18px;
+  border-bottom: 1px solid rgba(30, 126, 160, 0.25);
+}
+
+/* Top 5 Metric Cards */
+.metric-card-top {
+  background: rgba(11, 42, 61, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(77, 182, 214, 0.28);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 20px rgba(7, 29, 43, 0.45), inset 0 0 0 1px rgba(77, 182, 214, 0.08);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card-top:hover {
+  border-color: rgba(77, 182, 214, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(7, 29, 43, 0.6), 0 0 18px rgba(77, 182, 214, 0.18);
+}
+
+.metric-card-alert {
+  border-color: rgba(248, 113, 113, 0.4);
+  box-shadow: 0 6px 20px rgba(45, 14, 18, 0.45), inset 0 0 0 1px rgba(248, 113, 113, 0.15);
+}
+
+.metric-card-alert:hover {
+  border-color: rgba(248, 113, 113, 0.7);
+  box-shadow: 0 8px 28px rgba(45, 14, 18, 0.65), 0 0 20px rgba(248, 113, 113, 0.25);
+}
+
+/* Sparkline Animations */
+.sparkline-path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawSparkline 1.8s ease-out forwards;
+}
+
+@keyframes drawSparkline {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Radial Progress Ring */
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s ease-in-out;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Pulse Glow Keyframes */
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(77, 182, 214, 0.4), inset 0 0 8px rgba(77, 182, 214, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(77, 182, 214, 0.8), inset 0 0 12px rgba(77, 182, 214, 0.4);
+  }
+}
+
+.neon-pulse-cyan {
+  animation: neonPulse 3s infinite ease-in-out;
+}
+
+/* Stepper Connector Bar */
+.stepper-bar-fill {
+  background: linear-gradient(90deg, #1E7EA0 0%, #4DB6D6 70%, #A9E4F7 100%);
+  box-shadow: 0 0 12px rgba(77, 182, 214, 0.7);
+}
+
+/* Accessible reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-eye-img,
+  .cyber-scan-line,
+  .atmospheric-scan-beam,
+  .sparkline-path,
+  .hud-ring-inner,
+  .hud-ring-outer,
+  .hud-radar-pulse {
+    animation: none !important;
+  }
+}

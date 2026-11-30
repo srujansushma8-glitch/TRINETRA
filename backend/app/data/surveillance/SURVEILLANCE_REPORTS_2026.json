@@ -1,0 +1,238 @@
+[
+  {
+    "report_id": "SURV-BLR-2026-001",
+    "timestamp": "2026-01-15 10:40:00",
+    "surveillance_type": "FIELD_TAIL_ANPR",
+    "location": "Koramangala Police Station",
+    "cell_tower_id": "TWR-BLR-KRM-01",
+    "subjects_observed": [
+      "Vikram Malhotra",
+      "Sameer Khan"
+    ],
+    "phones_intercepted": [
+      "9886012345",
+      "9886012346"
+    ],
+    "accounts_observed": [
+      "987654321001",
+      "987654321004"
+    ],
+    "vehicles_sighted": [
+      "KA-01-AB-1234"
+    ],
+    "officer_unit": "CCB Technical Surveillance Wing",
+    "summary": "ANPR camera and field tail logged black Scorpio KA-01-AB-1234 parked outside Koramangala HDFC commercial branch. Vikram Malhotra and Sameer Khan met for 22 minutes; IMSI geofence captured phones 9886012345 and 9886012346 50 minutes prior to \u20b94,20,000 RTGS credit into Account 987654321001."
+  },
+  {
+    "report_id": "SURV-BLR-2026-002",
+    "timestamp": "2026-01-16 13:45:00",
+    "surveillance_type": "FINANCIAL_BRANCH_CCTV",
+    "location": "Whitefield Police Station",
+    "cell_tower_id": "TWR-BLR-WHF-03",
+    "subjects_observed": [
+      "Ananya Deshmukh",
+      "Sameer Khan"
+    ],
+    "phones_intercepted": [
+      "9886012348",
+      "9886012346"
+    ],
+    "accounts_observed": [
+      "987654321002",
+      "987654321001"
+    ],
+    "vehicles_sighted": [],
+    "officer_unit": "Economic Offences Surveillance Unit",
+    "summary": "Branch CCTV timestamped Ananya Deshmukh authorizing NEFT batch voucher from Account 987654321002 to Account 987654321001 while coordinating via phone 9886012348 with Sameer Khan (9886012346) outside Whitefield IT corridor."
+  },
+  {
+    "report_id": "SURV-BLR-2026-003",
+    "timestamp": "2026-02-02 07:30:00",
+    "surveillance_type": "SAFEHOUSE_WATCH",
+    "location": "Majestic Police Station",
+    "cell_tower_id": "TWR-BLR-MAJ-01",
+    "subjects_observed": [
+      "Tariq Ali",
+      "Imran Qureshi"
+    ],
+    "phones_intercepted": [
+      "9886012349",
+      "9886012350"
+    ],
+    "accounts_observed": [
+      "987654321005",
+      "987654321007"
+    ],
+    "vehicles_sighted": [
+      "KA-05-MN-4321"
+    ],
+    "officer_unit": "Anti-Narcotics Field Surveillance",
+    "summary": "Pre-dawn surveillance near Majestic railway parcel gate documented Tariq Ali handing sealed parcels and ATM card linked to Account 987654321007 to Imran Qureshi inside vehicle KA-05-MN-4321. Tower TWR-BLR-MAJ-01 recorded simultaneous activity on 9886012349 and 9886012350."
+  },
+  {
+    "report_id": "SURV-BLR-2026-004",
+    "timestamp": "2026-01-26 09:50:00",
+    "surveillance_type": "FINANCIAL_BRANCH_CCTV",
+    "location": "Indiranagar Police Station",
+    "cell_tower_id": "TWR-BLR-IND-02",
+    "subjects_observed": [
+      "Vikram Malhotra",
+      "Sameer Khan",
+      "Tariq Ali"
+    ],
+    "phones_intercepted": [
+      "9886012345",
+      "9886012346",
+      "9886012349"
+    ],
+    "accounts_observed": [
+      "987654321001",
+      "987654321004",
+      "987654321005"
+    ],
+    "vehicles_sighted": [
+      "KA-01-AB-1234"
+    ],
+    "officer_unit": "STF Field Unit Bengaluru",
+    "summary": "Covert surveillance at Indiranagar 100ft Road lounge confirmed triad meeting of Vikram Malhotra, Sameer Khan, and Tariq Ali immediately preceding \u20b92,50,000 RTGS settlement (UTR99882204) from Account 987654321001 to Vikram Malhotra's conduit Account 987654321004."
+  },
+  {
+    "report_id": "SURV-BLR-2026-005",
+    "timestamp": "2026-02-12 15:05:00",
+    "surveillance_type": "CCTV_ANPR",
+    "location": "Indiranagar Police Station",
+    "cell_tower_id": "TWR-BLR-IND-02",
+    "subjects_observed": [
+      "Rajesh Gowda",
+      "Vikram Malhotra"
+    ],
+    "phones_intercepted": [
+      "9886012347",
+      "9886012345"
+    ],
+    "accounts_observed": [
+      "987654321004",
+      "987654321006"
+    ],
+    "vehicles_sighted": [
+      "KA-03-XY-9988"
+    ],
+    "officer_unit": "CCB Technical Surveillance Wing",
+    "summary": "Traffic ANPR flagged motorcycle KA-03-XY-9988 ridden by Rajesh Gowda near Indiranagar commercial block. Subsequent ATM vestibule CCTV captured withdrawal confirmation linked to Account 987654321006 minutes after NEFT inflow from Account 987654321004."
+  },
+  {
+    "report_id": "SURV-BLR-2026-006",
+    "timestamp": "2026-02-19 08:20:00",
+    "surveillance_type": "FIELD_TAIL_ANPR",
+    "location": "Jayanagar Police Station",
+    "cell_tower_id": "TWR-BLR-JAY-02",
+    "subjects_observed": [
+      "Rajesh Gowda",
+      "Bilal Ahmed"
+    ],
+    "phones_intercepted": [
+      "9886012347",
+      "9886012352"
+    ],
+    "accounts_observed": [
+      "987654321006"
+    ],
+    "vehicles_sighted": [
+      "KA-01-AB-1234",
+      "KA-03-XY-9988"
+    ],
+    "officer_unit": "South Division Crime Surveillance",
+    "summary": "CCTV footage from Jayanagar 4th Block captured Rajesh Gowda and Bilal Ahmed conducting reconnaissance in black Scorpio KA-01-AB-1234 and motorbike KA-03-XY-9988 prior to armed assault incident (FIR 104430006202600006)."
+  },
+  {
+    "report_id": "SURV-BLR-2026-007",
+    "timestamp": "2026-02-25 12:15:00",
+    "surveillance_type": "FINANCIAL_BRANCH_CCTV",
+    "location": "Whitefield Police Station",
+    "cell_tower_id": "TWR-BLR-WHF-03",
+    "subjects_observed": [
+      "Ananya Deshmukh",
+      "Tariq Ali"
+    ],
+    "phones_intercepted": [
+      "9886012348",
+      "9886012349"
+    ],
+    "accounts_observed": [
+      "987654321002",
+      "987654321005"
+    ],
+    "vehicles_sighted": [],
+    "officer_unit": "Economic Offences Surveillance Unit",
+    "summary": "Physical surveillance at Whitefield hawala clearing desk photographed Ananya Deshmukh exchanging crypto ledger sheets with Tariq Ali 25 minutes before RTGS transfer UTR99882208 (\u20b92,10,000) from Account 987654321002 to Account 987654321005."
+  },
+  {
+    "report_id": "SURV-BLR-2026-008",
+    "timestamp": "2026-03-15 13:55:00",
+    "surveillance_type": "TECHNICAL_RF_INTERCEPT",
+    "location": "Electronic City Police Station",
+    "cell_tower_id": "TWR-BLR-ELC-04",
+    "subjects_observed": [
+      "Karthik Verma",
+      "Vikram Malhotra"
+    ],
+    "phones_intercepted": [
+      "9886012351",
+      "9886012345"
+    ],
+    "accounts_observed": [
+      "987654321008",
+      "987654321001"
+    ],
+    "vehicles_sighted": [
+      "KA-01-AB-1234"
+    ],
+    "officer_unit": "Cyber & Telecom Enforcement Wing",
+    "summary": "RF direction-finding sweep in Electronic City Phase-1 located active GSM SIM-box array operated by Karthik Verma. Vikram Malhotra visited premises in KA-01-AB-1234 shortly before \u20b94,90,000 RTGS payout (UTR99882210) from Account 987654321001 to Account 987654321008."
+  },
+  {
+    "report_id": "SURV-BLR-2026-009",
+    "timestamp": "2026-03-12 06:45:00",
+    "surveillance_type": "HIGHWAY_TOLL_ANPR",
+    "location": "Mysuru City Police Station",
+    "cell_tower_id": "TWR-MYS-GOK-01",
+    "subjects_observed": [
+      "Santosh Kulkarni",
+      "Tariq Ali"
+    ],
+    "phones_intercepted": [
+      "9886012353",
+      "9886012349"
+    ],
+    "accounts_observed": [
+      "987654321005"
+    ],
+    "vehicles_sighted": [
+      "KA-05-MN-4321"
+    ],
+    "officer_unit": "Mysuru CCB Narcotics Surveillance",
+    "summary": "Bengaluru-Mysuru expressway ANPR and Gokulam watch team confirmed rendezvous between Tariq Ali and local distributor Santosh Kulkarni using vehicle KA-05-MN-4321 on the morning of MDMA seizure (FIR 104430006202600009)."
+  },
+  {
+    "report_id": "SURV-BLR-2026-010",
+    "timestamp": "2026-01-22 16:10:00",
+    "surveillance_type": "PORT_CHECKPOINT_CCTV",
+    "location": "Mangaluru North Police Station",
+    "cell_tower_id": "TWR-MLR-PRT-01",
+    "subjects_observed": [
+      "Deepak Salian",
+      "Sameer Khan"
+    ],
+    "phones_intercepted": [
+      "9886012354",
+      "9886012346"
+    ],
+    "accounts_observed": [
+      "987654321003",
+      "987654321001"
+    ],
+    "vehicles_sighted": [],
+    "officer_unit": "Mangaluru Coastal Intelligence Unit",
+    "summary": "Port approach CCTV and telecom tower dump (TWR-MLR-PRT-01) placed Deepak Salian in call contact with Sameer Khan 35 minutes prior to \u20b95,80,000 IMPS wire (UTR99882203) from Account 987654321003 to Syndicate Treasury Account 987654321001."
+  }
+]

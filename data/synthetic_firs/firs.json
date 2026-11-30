@@ -1,0 +1,572 @@
+[
+  {
+    "CrimeNo": "104430006202600001",
+    "CaseNo": "202600001",
+    "CrimeRegisteredDate": "2026-01-12",
+    "PoliceStationName": "Koramangala Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Cyber Crime",
+    "CrimeMinorHead": "Ransomware & Extortion",
+    "CourtName": "1st ACMM Court Bengaluru",
+    "IO_Name": "Inspector Raghavendra Rao",
+    "IO_KGID": "KGID89421",
+    "latitude": 12.9352,
+    "longitude": 77.6245,
+    "BriefFacts": "Complainant reported severe cyber ransom extortion by syndicate operatives using virtual VOIP and phone 9886012345. Accused Vikram Malhotra alias Vicky contacted victim demanding \u20b915,00,000 ransom to be transferred to Bank Account 987654321001. A black Scorpio vehicle KA-01-AB-1234 was sighted conducting surveillance outside victim office in Koramangala.",
+    "complainant_name": "Dr. Arvind Swamy",
+    "accused_list": [
+      {
+        "name": "Vikram Malhotra",
+        "alias": "Vicky",
+        "person_id": "A1",
+        "phone": "9886012345"
+      },
+      {
+        "name": "Sameer Khan",
+        "alias": "Sammy",
+        "person_id": "A2",
+        "phone": "9886012346"
+      }
+    ],
+    "victims": [
+      "TechServe Solutions Pvt Ltd"
+    ],
+    "act_sections": [
+      {
+        "act": "IT Act",
+        "sec": "66C"
+      },
+      {
+        "act": "IT Act",
+        "sec": "66D"
+      },
+      {
+        "act": "IPC",
+        "sec": "384"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600002",
+    "CaseNo": "202600002",
+    "CrimeRegisteredDate": "2026-01-18",
+    "PoliceStationName": "Indiranagar Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Organized Crime",
+    "CrimeMinorHead": "Protection Racket",
+    "CourtName": "1st ACMM Court Bengaluru",
+    "IO_Name": "Inspector Raghavendra Rao",
+    "IO_KGID": "KGID89421",
+    "latitude": 12.9784,
+    "longitude": 77.6408,
+    "BriefFacts": "Local commercial establishment extorted by accused Rajesh Gowda operating under instructions from Vikram Malhotra. Accused threatened store owner via phone 9886012347 and demanded cash drops delivered using motorbike KA-03-XY-9988. Calls originated from cell tower Koramangala.",
+    "complainant_name": "Manish Parekh",
+    "accused_list": [
+      {
+        "name": "Rajesh Gowda",
+        "alias": "Raja",
+        "person_id": "A1",
+        "phone": "9886012347"
+      },
+      {
+        "name": "Vikram Malhotra",
+        "alias": "Vicky",
+        "person_id": "A2",
+        "phone": "9886012345"
+      }
+    ],
+    "victims": [
+      "Parekh Electronics"
+    ],
+    "act_sections": [
+      {
+        "act": "IPC",
+        "sec": "386"
+      },
+      {
+        "act": "IPC",
+        "sec": "120B"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600003",
+    "CaseNo": "202600003",
+    "CrimeRegisteredDate": "2026-01-25",
+    "PoliceStationName": "Whitefield Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Economic Offences",
+    "CrimeMinorHead": "Hawala & Money Laundering",
+    "CourtName": "Chief Metropolitan Magistrate Bengaluru",
+    "IO_Name": "ACP Pradeep Kumar",
+    "IO_KGID": "KGID77102",
+    "latitude": 12.9698,
+    "longitude": 77.75,
+    "BriefFacts": "Suspicious hawala fund routing involving shell company accounts. Account 987654321001 operated by Sameer Khan transferred \u20b918,00,000 to offshore conduit accounts linked to Ananya Deshmukh. Cell location of transacting mobile 9886012346 coincided with Vikram Malhotra residences.",
+    "complainant_name": "Directorate of Financial Audit",
+    "accused_list": [
+      {
+        "name": "Sameer Khan",
+        "alias": "Sammy",
+        "person_id": "A1",
+        "phone": "9886012346"
+      },
+      {
+        "name": "Ananya Deshmukh",
+        "alias": "Annie",
+        "person_id": "A2",
+        "phone": "9886012348"
+      }
+    ],
+    "victims": [
+      "State Financial Oversight Board"
+    ],
+    "act_sections": [
+      {
+        "act": "IPC",
+        "sec": "420"
+      },
+      {
+        "act": "IPC",
+        "sec": "468"
+      },
+      {
+        "act": "IPC",
+        "sec": "120B"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600004",
+    "CaseNo": "202600004",
+    "CrimeRegisteredDate": "2026-02-02",
+    "PoliceStationName": "Majestic Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Narcotics",
+    "CrimeMinorHead": "Inter-State Drug Smuggling",
+    "CourtName": "Special NDPS Court Bengaluru",
+    "IO_Name": "Inspector Suresh Nayak",
+    "IO_KGID": "KGID65119",
+    "latitude": 12.9772,
+    "longitude": 77.5713,
+    "BriefFacts": "Contraband shipment intercepted near railway terminal. Accused Imran Qureshi apprehended with 4.5kg synthetic narcotics transported in vehicle KA-05-MN-4321. Interrogation revealed coordination by Tariq Ali using burner line 9886012349, connected upstream to Sameer Khan and Rajesh Gowda.",
+    "complainant_name": "Sub-Inspector Anand Babu",
+    "accused_list": [
+      {
+        "name": "Imran Qureshi",
+        "alias": "Kabir",
+        "person_id": "A1",
+        "phone": "9886012350"
+      },
+      {
+        "name": "Tariq Ali",
+        "alias": "Ustad",
+        "person_id": "A2",
+        "phone": "9886012349"
+      }
+    ],
+    "victims": [
+      "Public Health & Safety"
+    ],
+    "act_sections": [
+      {
+        "act": "NDPS Act",
+        "sec": "21"
+      },
+      {
+        "act": "NDPS Act",
+        "sec": "29"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600005",
+    "CaseNo": "202600005",
+    "CrimeRegisteredDate": "2026-02-10",
+    "PoliceStationName": "Electronic City Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Cyber Crime",
+    "CrimeMinorHead": "SIM Box Fraud & Spoofing",
+    "CourtName": "1st ACMM Court Bengaluru",
+    "IO_Name": "Inspector Raghavendra Rao",
+    "IO_KGID": "KGID89421",
+    "latitude": 12.8452,
+    "longitude": 77.6602,
+    "BriefFacts": "Illegal VoIP GSM gateway SIM box installation raided. Hardware controlled remotely using phone lines 9886012345 and 9886012351. Accused Karthik Verma operated infrastructure routing extortion calls for Vikram Malhotra syndicate.",
+    "complainant_name": "Telecom Enforcement Wing",
+    "accused_list": [
+      {
+        "name": "Karthik Verma",
+        "alias": "Kittu",
+        "person_id": "A1",
+        "phone": "9886012351"
+      },
+      {
+        "name": "Vikram Malhotra",
+        "alias": "Vicky",
+        "person_id": "A2",
+        "phone": "9886012345"
+      }
+    ],
+    "victims": [
+      "Department of Telecommunications"
+    ],
+    "act_sections": [
+      {
+        "act": "Indian Telegraph Act",
+        "sec": "20"
+      },
+      {
+        "act": "IT Act",
+        "sec": "66"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600006",
+    "CaseNo": "202600006",
+    "CrimeRegisteredDate": "2026-02-19",
+    "PoliceStationName": "Jayanagar Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Violent Crimes",
+    "CrimeMinorHead": "Armed Assault & Intimidation",
+    "CourtName": "Principal City Sessions Court",
+    "IO_Name": "Inspector Harish Gowda",
+    "IO_KGID": "KGID90123",
+    "latitude": 12.925,
+    "longitude": 77.5938,
+    "BriefFacts": "Armed assault outside commercial complex in Jayanagar 4th Block. Assailants arrived in black Scorpio KA-01-AB-1234 registered to Vikram Malhotra. Complainant beaten after refusing to withdraw police complaint. Accused Bilal Ahmed identified on scene.",
+    "complainant_name": "Sunil Shettigar",
+    "accused_list": [
+      {
+        "name": "Bilal Ahmed",
+        "alias": "Billa",
+        "person_id": "A1",
+        "phone": "9886012352"
+      },
+      {
+        "name": "Rajesh Gowda",
+        "alias": "Raja",
+        "person_id": "A2",
+        "phone": "9886012347"
+      }
+    ],
+    "victims": [
+      "Sunil Shettigar"
+    ],
+    "act_sections": [
+      {
+        "act": "IPC",
+        "sec": "307"
+      },
+      {
+        "act": "IPC",
+        "sec": "326"
+      },
+      {
+        "act": "Arms Act",
+        "sec": "25"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600007",
+    "CaseNo": "202600007",
+    "CrimeRegisteredDate": "2026-02-27",
+    "PoliceStationName": "Koramangala Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Non-Heinous",
+    "CrimeMajorHead": "Property Offences",
+    "CrimeMinorHead": "Vehicle Theft",
+    "CourtName": "1st ACMM Court Bengaluru",
+    "IO_Name": "Sub-Inspector Mahesh Naik",
+    "IO_KGID": "KGID54129",
+    "latitude": 12.934,
+    "longitude": 77.615,
+    "BriefFacts": "Theft of luxury SUV from apartment parking. Tracking records indicate stolen car was fitted with fake number plate KA-01-AB-1234 by gang handler Imran Qureshi.",
+    "complainant_name": "Rohan D'Souza",
+    "accused_list": [
+      {
+        "name": "Imran Qureshi",
+        "alias": "Kabir",
+        "person_id": "A1",
+        "phone": "9886012350"
+      }
+    ],
+    "victims": [
+      "Rohan D'Souza"
+    ],
+    "act_sections": [
+      {
+        "act": "IPC",
+        "sec": "379"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600008",
+    "CaseNo": "202600008",
+    "CrimeRegisteredDate": "2026-03-05",
+    "PoliceStationName": "Indiranagar Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Economic Offences",
+    "CrimeMinorHead": "Crypto Investment Scam",
+    "CourtName": "Chief Metropolitan Magistrate Bengaluru",
+    "IO_Name": "ACP Pradeep Kumar",
+    "IO_KGID": "KGID77102",
+    "latitude": 12.971,
+    "longitude": 77.641,
+    "BriefFacts": "Victim duped into bogus cryptocurrency investment portal yielding \u20b942,00,000 loss. Funds layered through Bank Account 987654321002 registered under Ananya Deshmukh and routed to account 987654321001.",
+    "complainant_name": "Pooja Hegde",
+    "accused_list": [
+      {
+        "name": "Ananya Deshmukh",
+        "alias": "Annie",
+        "person_id": "A1",
+        "phone": "9886012348"
+      },
+      {
+        "name": "Karthik Verma",
+        "alias": "Kittu",
+        "person_id": "A2",
+        "phone": "9886012351"
+      }
+    ],
+    "victims": [
+      "Pooja Hegde"
+    ],
+    "act_sections": [
+      {
+        "act": "IPC",
+        "sec": "420"
+      },
+      {
+        "act": "IT Act",
+        "sec": "66D"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600009",
+    "CaseNo": "202600009",
+    "CrimeRegisteredDate": "2026-03-12",
+    "PoliceStationName": "Mysuru City Police Station",
+    "DistrictName": "Mysuru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Narcotics",
+    "CrimeMinorHead": "Sub-Dealer Distribution Network",
+    "CourtName": "Mysuru District & Sessions Court",
+    "IO_Name": "Inspector Chethan Patil",
+    "IO_KGID": "KGID81230",
+    "latitude": 12.2958,
+    "longitude": 76.6394,
+    "BriefFacts": "Sub-dealer ring busted in Gokulam area. Accused Santosh Kulkarni caught with commercial quantity MDMA. Intercepted WhatsApp call logs trace supplier to Tariq Ali and Vikram Malhotra syndicate in Bengaluru.",
+    "complainant_name": "CCB Narcotics Team Mysuru",
+    "accused_list": [
+      {
+        "name": "Santosh Kulkarni",
+        "alias": "Sandy",
+        "person_id": "A1",
+        "phone": "9886012353"
+      },
+      {
+        "name": "Tariq Ali",
+        "alias": "Ustad",
+        "person_id": "A2",
+        "phone": "9886012349"
+      }
+    ],
+    "victims": [
+      "General Public"
+    ],
+    "act_sections": [
+      {
+        "act": "NDPS Act",
+        "sec": "22"
+      },
+      {
+        "act": "NDPS Act",
+        "sec": "29"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600010",
+    "CaseNo": "202600010",
+    "CrimeRegisteredDate": "2026-03-20",
+    "PoliceStationName": "Whitefield Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Violent Crimes",
+    "CrimeMinorHead": "Contract Extortion",
+    "CourtName": "1st ACMM Court Bengaluru",
+    "IO_Name": "Inspector Raghavendra Rao",
+    "IO_KGID": "KGID89421",
+    "latitude": 12.98,
+    "longitude": 77.74,
+    "BriefFacts": "Attempted extortion of real estate developer. Two motorcyclists riding KA-03-XY-9988 fired two rounds at site office. Investigation connects vehicle to Rajesh Gowda and Bilal Ahmed.",
+    "complainant_name": "Kishore Reddy",
+    "accused_list": [
+      {
+        "name": "Rajesh Gowda",
+        "alias": "Raja",
+        "person_id": "A1",
+        "phone": "9886012347"
+      },
+      {
+        "name": "Bilal Ahmed",
+        "alias": "Billa",
+        "person_id": "A2",
+        "phone": "9886012352"
+      }
+    ],
+    "victims": [
+      "Kishore Reddy Builders"
+    ],
+    "act_sections": [
+      {
+        "act": "IPC",
+        "sec": "307"
+      },
+      {
+        "act": "IPC",
+        "sec": "387"
+      },
+      {
+        "act": "Arms Act",
+        "sec": "27"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600011",
+    "CaseNo": "202600011",
+    "CrimeRegisteredDate": "2026-03-28",
+    "PoliceStationName": "Mangaluru North Police Station",
+    "DistrictName": "Mangaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Maritime & Smuggling",
+    "CrimeMinorHead": "Gold & Contraband Transit",
+    "CourtName": "District Sessions Court Mangaluru",
+    "IO_Name": "ACP Devendra Bhat",
+    "IO_KGID": "KGID72314",
+    "latitude": 12.87,
+    "longitude": 74.88,
+    "BriefFacts": "Consignment seized at port approach road. Bank transfers from Account 987654321003 owned by Deepak Salian to Account 987654321001 operated by Sameer Khan. Communication line 9886012354 in direct touch with Tariq Ali.",
+    "complainant_name": "Coast Guard Enforcement Officer",
+    "accused_list": [
+      {
+        "name": "Deepak Salian",
+        "alias": "Deepu",
+        "person_id": "A1",
+        "phone": "9886012354"
+      },
+      {
+        "name": "Sameer Khan",
+        "alias": "Sammy",
+        "person_id": "A2",
+        "phone": "9886012346"
+      }
+    ],
+    "victims": [
+      "Customs Revenue Department"
+    ],
+    "act_sections": [
+      {
+        "act": "Customs Act",
+        "sec": "135"
+      },
+      {
+        "act": "IPC",
+        "sec": "120B"
+      }
+    ]
+  },
+  {
+    "CrimeNo": "104430006202600012",
+    "CaseNo": "202600012",
+    "CrimeRegisteredDate": "2026-04-05",
+    "PoliceStationName": "Majestic Police Station",
+    "DistrictName": "Bengaluru City",
+    "StateName": "Karnataka",
+    "CaseCategory": "FIR",
+    "GravityOffence": "Heinous",
+    "CrimeMajorHead": "Organized Crime",
+    "CrimeMinorHead": "Master Syndicate Conspiracy",
+    "CourtName": "Principal City Sessions Court",
+    "IO_Name": "ACP Pradeep Kumar",
+    "IO_KGID": "KGID77102",
+    "latitude": 12.977,
+    "longitude": 77.572,
+    "BriefFacts": "Comprehensive Karnataka Control of Organized Crime Act (KCOCA) docket against the Vikram Malhotra crime syndicate. Synthesis of digital evidence, CDR bursts, and bank layering confirms unified leadership by Vikram Malhotra, coordinated via Tariq Ali, Sameer Khan, and Rajesh Gowda.",
+    "complainant_name": "Special Task Force Karnataka",
+    "accused_list": [
+      {
+        "name": "Vikram Malhotra",
+        "alias": "Vicky",
+        "person_id": "A1",
+        "phone": "9886012345"
+      },
+      {
+        "name": "Tariq Ali",
+        "alias": "Ustad",
+        "person_id": "A2",
+        "phone": "9886012349"
+      },
+      {
+        "name": "Sameer Khan",
+        "alias": "Sammy",
+        "person_id": "A3",
+        "phone": "9886012346"
+      },
+      {
+        "name": "Rajesh Gowda",
+        "alias": "Raja",
+        "person_id": "A4",
+        "phone": "9886012347"
+      }
+    ],
+    "victims": [
+      "State of Karnataka"
+    ],
+    "act_sections": [
+      {
+        "act": "KCOCA",
+        "sec": "3"
+      },
+      {
+        "act": "IPC",
+        "sec": "120B"
+      }
+    ]
+  }
+]
